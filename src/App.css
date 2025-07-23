@@ -1,0 +1,304 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+/* @font-face {
+  font-family: 'Star Jedi';
+  src: url('../public/fonts/star-jedi-outline-font/StarJediOutline-y0xm.ttf') format('truetype');
+} */
+
+.search-input {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem 0 0 0.5rem;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(97, 218, 251, 0.5);
+}
+
+.search-button {
+  background: #61dafb;
+  color: white;
+  border: none;
+  padding: 0 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-button:hover {
+  background: #4fc1e9;
+}
+
+.add-button {
+  background: #2ecc71;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.add-button:hover {
+  background: #27ae60;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 900px;
+}
+
+.books-table th {
+  background: rgba(97, 218, 251, 0.2);
+  padding: 1rem;
+  text-align: left;
+  color: white;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.books-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.books-table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.no-books {
+  text-align: center;
+  padding: 2rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+}
+
+/* Asegúrate que estos estilos tengan prioridad */
+.glass-container * {
+  color: white !important;
+}
+
+.glass-container table {
+  background-color: transparent !important;
+}
+
+/* Estilos para el modal */
+.glass-modal-container {
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Estilos para los inputs */
+.glass-modal-container input {
+  transition: all 0.3s ease;
+}
+
+.glass-modal-container input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* Estilos para el botón de cerrar */
+.glass-modal-container .modal-header button {
+  transition: all 0.2s ease;
+}
+
+/* Efectos hover para botones */
+.glass-modal-container .modal-footer button {
+  transition: all 0.2s ease;
+}
+
+/* PARA ESTRELLAS */
+
+/* Estilos base */
+.App {
+  text-align: center;
+   font-family: 'Press Start 2P', cursive;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  font-size: 10px;
+}
+
+/* 
+  */
+
+.App-header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+  color: white;
+}
+
+/* Asegura que el contenido esté sobre el fondo de estrellas */
+.App-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mantén tus estilos existentes para glass-container y demás */
+.glass-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-radius: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: white;
+  padding: 2rem;
+}
+
+/* ... (mantén el resto de tus estilos existentes) ... */
+
+/* Estilos para el botón de Twitter (opcional) */
+#btn-twtr {
+  clear: both;
+  color: #fff;
+  border: 2px solid;
+  border-radius: 3px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-family: sans-serif;
+  font-size: 14px;
+  width: 13em;
+  padding: 5px 10px;
+  font-weight: 600;
+  position: fixed;
+  top: 0;
+  right: 10%;
+  margin: 90vh 0;
+  background: rgba(0,0,0,0.2);
+  box-shadow: 0 0 0px 3px rgba(0,0,0,0.2);
+  opacity: 0.3;
+  z-index: 10;
+}
+
+#btn-twtr:hover {
+  color: #fff;
+  opacity: 1;
+}
+
+/* ESTILOS DE TITULOS */
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  color: yellow;
+  font-size: clamp(2rem, 4vw, 5rem);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px black, 0 0 20px #000000a0;
+  margin-bottom: 2rem;
+}
+
+/* .logo {
+  font-family: 'Star Jedi', sans-serif;
+  color: yellow;
+  font-size: clamp(2rem, 6vw, 5rem);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px black, 0 0 20px #000000a0;
+  margin-bottom: 2rem;
+} */
+
+.subheading {
+  color: #4c4c4c;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  text-align: center;
+  margin-bottom: 3rem;
+  text-shadow: 0 2px 0 #000000;
+  font-size: 20px;
+}
+
+
+
+/* AUTH */
+.auth-container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.auth-links a {
+  color: #61dafb;
+  text-decoration: none;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.user-welcome {
+  margin: 10px 0 20px;
+  font-size: 1.2rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 15px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.welcome-text {
+  opacity: 0.8;
+}
+
+.username {
+  font-weight: bold;
+  color: #4facfe;
+  text-transform: capitalize;
+}
+
+/* Asegura que el contenido no se solape con el fondo de estrellas */
+.App-header {
+  position: relative;
+  z-index: 2;
+}

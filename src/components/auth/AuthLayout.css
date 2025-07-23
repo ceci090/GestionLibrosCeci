@@ -1,0 +1,88 @@
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+  /* Eliminamos el background-color general */
+}
+
+.auth-hero {
+  flex: 1;
+  background: #121212; /* Cambiamos a color oscuro sólido */
+  color: white;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Eliminamos el background-color del contenedor del formulario */
+.auth-form-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  /* background-color eliminado para mostrar el fondo de estrellas */
+}
+
+/* Añadimos transparencia al formulario */
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.458); /* Fondo semi-transparente */
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px); /* Efecto de difuminado */
+}
+/* Mejoramos la legibilidad en el lado oscuro */
+.left {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.social-media a {
+  color: #aaa;
+  transition: all 0.3s ease;
+}
+
+.social-media a:hover {
+  color: #4facfe;
+}
+
+/* Ajustamos los formularios para mejor contraste */
+.auth-form input {
+  background: rgba(255, 255, 255, 0.95);
+}
+.btn-primary {
+  background-color: #4facfe;
+  border-color: #4facfe;
+}
+
+.btn-primary:hover {
+  background-color: #2a80d2;
+  border-color: #2a80d2;
+}
+
+.alert {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-page {
+    flex-direction: column;
+  }
+  
+  .auth-hero {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  
+  .left {
+    max-width: 100%;
+  }
+  
+  .social-media {
+    justify-content: center;
+  }
+}
