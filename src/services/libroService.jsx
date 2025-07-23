@@ -1,33 +1,25 @@
-import { getAuthHeader } from '../components/utils/auth.jsx';
+// services/librosService.js
+import { fetchWithAuth } from '../components/utils/fetchWithAuth';
 
 const API_URL = "https://libreriamysql.somee.com/api/LibroMaterial";
 
 export const obtenerLibros = async () => {
-  const response = await fetch(API_URL, {
-    headers: {
-      ...getAuthHeader()
-    }
-  });
+  const response = await fetchWithAuth(API_URL);
   if (!response.ok) throw new Error('Error al obtener libros');
   return await response.json();
 };
 
 export const obtenerLibroPorId = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`, {
-    headers: {
-      ...getAuthHeader()
-    }
-  });
+  const response = await fetchWithAuth(`${API_URL}/${id}`);
   if (!response.ok) throw new Error('Libro no encontrado');
   return await response.json();
 };
 
 export const crearLibro = async (libro) => {
-  const response = await fetch(API_URL, {
+  const response = await fetchWithAuth(API_URL, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
-      ...getAuthHeader()
+      'Content-Type': 'application/json'
     },
     body: JSON.stringify(libro),
   });
@@ -36,11 +28,10 @@ export const crearLibro = async (libro) => {
 };
 
 export const actualizarLibro = async (id, libro) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetchWithAuth(`${API_URL}/${id}`, {
     method: 'PUT',
     headers: {
-      'Content-Type': 'application/json',
-      ...getAuthHeader()
+      'Content-Type': 'application/json'
     },
     body: JSON.stringify(libro),
   });
@@ -49,11 +40,8 @@ export const actualizarLibro = async (id, libro) => {
 };
 
 export const eliminarLibro = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`, {
-    method: 'DELETE',
-    headers: {
-      ...getAuthHeader()
-    }
+  const response = await fetchWithAuth(`${API_URL}/${id}`, {
+    method: 'DELETE'
   });
   if (!response.ok) throw new Error('Error al eliminar el libro');
   return response;

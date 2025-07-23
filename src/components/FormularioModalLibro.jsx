@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { getAuthHeader } from './utils/auth.jsx';
+import { fetchWithAuth } from "./utils/fetchWithAuth.jsx";
 
 const FormularioModalLibro = ({
   visible,
@@ -15,12 +14,15 @@ const FormularioModalLibro = ({
   const [mensajeExito, setMensajeExito] = useState(null);
   const [listaAutores, setListaAutores] = useState([]);
 
-  // Cargar lista de autores
+  // Obtener autores
   useEffect(() => {
     const obtenerAutores = async () => {
       try {
-        const response = await axios.get("https://autorespostgre.somee.com/api/Autor", {headers: getAuthHeader()});
-        setListaAutores(response.data);
+        const response = await fetchWithAuth("https://autorespostgre.somee.com/api/Autor");
+        if (!response.ok) throw new Error("Fallo al obtener autores");
+
+        const data = await response.json();
+        setListaAutores(data);
       } catch (error) {
         console.error("Error al cargar los autores:", error);
       }
@@ -28,13 +30,10 @@ const FormularioModalLibro = ({
     obtenerAutores();
   }, []);
 
-  // Cargar datos de libro a editar
   useEffect(() => {
     if (libroEditando) {
       setTitulo(libroEditando.titulo || "");
-      setFechaPublicacion(
-        libroEditando.fechaPublicacion?.substring(0, 10) || ""
-      );
+      setFechaPublicacion(libroEditando.fechaPublicacion?.substring(0, 10) || "");
       setAutorLibro(libroEditando.autorLibro || "");
     } else {
       setTitulo("");
@@ -48,10 +47,8 @@ const FormularioModalLibro = ({
   const validar = () => {
     const nuevosErrores = {};
     if (!titulo.trim()) nuevosErrores.titulo = "El título es obligatorio";
-    if (!fechaPublicacion)
-      nuevosErrores.fechaPublicacion = "La fecha es obligatoria";
-    if (!autorLibro.trim())
-      nuevosErrores.autorLibro = "El autor es obligatorio";
+    if (!fechaPublicacion) nuevosErrores.fechaPublicacion = "La fecha es obligatoria";
+    if (!autorLibro.trim()) nuevosErrores.autorLibro = "El autor es obligatorio";
     setErrores(nuevosErrores);
     return Object.keys(nuevosErrores).length === 0;
   };
@@ -62,24 +59,26 @@ const FormularioModalLibro = ({
     const nuevoLibro = { titulo, fechaPublicacion, autorLibro };
 
     try {
+      let response;
+
       if (libroEditando) {
-        await axios.put(
+        response = await fetchWithAuth(
           `https://libreriamysql.somee.com/api/LibroMaterial/${libroEditando.libreriaMaterialId}`,
-          nuevoLibro,
           {
-          headers: {
-            'Content-Type': 'application/json',
-            ...getAuthHeader()
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(nuevoLibro),
           }
-        });
+        );
+        if (!response.ok) throw new Error("Error actualizando libro");
         setMensajeExito("¡Libro actualizado exitosamente!");
       } else {
-        await axios.post("https://libreriamysql.somee.com/api/LibroMaterial", nuevoLibro, {
-          headers: {
-            'Content-Type': 'application/json',
-            ...getAuthHeader()
-          }
+        response = await fetchWithAuth("https://libreriamysql.somee.com/api/LibroMaterial", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(nuevoLibro),
         });
+        if (!response.ok) throw new Error("Error agregando libro");
         setMensajeExito("¡Libro agregado exitosamente!");
       }
 
@@ -114,6 +113,7 @@ const FormularioModalLibro = ({
                 </div>
               )}
 
+              {/* Campos de formulario */}
               <div className="mb-4">
                 <label className="mb-2 fw-semibold">Título:</label>
                 <input
@@ -122,9 +122,7 @@ const FormularioModalLibro = ({
                   value={titulo}
                   onChange={(e) => setTitulo(e.target.value)}
                 />
-                {errores.titulo && (
-                  <p className="text-danger small mt-1">{errores.titulo}</p>
-                )}
+                {errores.titulo && <p className="text-danger small mt-1">{errores.titulo}</p>}
               </div>
 
               <div className="mb-4">
@@ -136,9 +134,7 @@ const FormularioModalLibro = ({
                   onChange={(e) => setFechaPublicacion(e.target.value)}
                 />
                 {errores.fechaPublicacion && (
-                  <p className="text-danger small mt-1">
-                    {errores.fechaPublicacion}
-                  </p>
+                  <p className="text-danger small mt-1">{errores.fechaPublicacion}</p>
                 )}
               </div>
 

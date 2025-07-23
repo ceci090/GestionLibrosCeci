@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, Link, Navigate } from 'react-router-dom';
-import './App.css'; 
+import './App.css';
 import ListaLibros from './components/ListaLibros';
 import VistaAutores from './components/VistaAutores';
 import SpaceBackground from './components/SpaceBackground';
@@ -18,13 +18,33 @@ function App() {
     setIsAuthenticated(!!token);
   }, []);
 
-  const handleLogout = () => {
-    // Limpia todo de localStorage
+ const handleLogout = async () => {
+  try {
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (refreshToken) {
+      const response = await fetch('https://loginuser.somee.com/api/User/logout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken })
+      });
+
+      if (!response.ok) {
+        // Opcional: manejar error en el logout remoto
+        console.error('Error al cerrar sesión en el servidor');
+      }
+    }
+  } catch (error) {
+    console.error('Error al comunicarse con el servidor para cerrar sesión:', error);
+  } finally {
+    // Limpias localStorage y estado siempre (logout local)
     localStorage.removeItem('token');
-    localStorage.removeItem('username');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('email');
+    localStorage.removeItem('username');
     setIsAuthenticated(false);
-  };
+  }
+};
+
 
   // Obtiene el nombre de usuario directamente de localStorage
   const username = localStorage.getItem('username');

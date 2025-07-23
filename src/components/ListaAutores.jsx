@@ -8,7 +8,7 @@ import axios from "axios";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import ModalConfirmacion from "./ModalConfirmacion.jsx"; // Asegúrate de importar el modal
 import FormularioModalAutor from "./FormularioModalAutor.jsx"; // Si aún no lo tenías aquí
-import { getAuthHeader } from './utils/auth.jsx';
+import { fetchWithAuth } from '../components/utils/fetchWithAuth.jsx';
 
 const ListaAutores = () => {
     const [autores, setAutores] = useState([]);
@@ -22,14 +22,15 @@ const ListaAutores = () => {
 
     const fetchAutores = async () => {
         try {
-            const response = await axios.get("https://autorespostgre.somee.com/api/Autor", {headers: getAuthHeader()});
-            setAutores(response.data);
-            setAutoresFiltrados(response.data);
+            const response = await fetchWithAuth("https://autorespostgre.somee.com/api/Autor");
+            const data = await response.json();
+            setAutores(data);
+            setAutoresFiltrados(data);
         } catch (error) {
             console.error("Error al obtener los autores:", error);
-            console.error("a lo mejor es el token", error);
         }
     };
+
 
     useEffect(() => {
         fetchAutores();
@@ -50,13 +51,15 @@ const ListaAutores = () => {
 
             if (esGuid) {
                 try {
-                    const response = await axios.get(`https://autorespostgre.somee.com/api/Autor/${filtro}`, {headers: getAuthHeader()});
-                    setAutoresFiltrados([response.data]); // Solo un autor
+                    const response = await fetchWithAuth(`https://autorespostgre.somee.com/api/Autor/${filtro}`);
+                    const data = await response.json();
+                    setAutoresFiltrados([data]);
                 } catch (error) {
                     console.warn("GUID no encontrado o error en la consulta:", error);
-                    setAutoresFiltrados([]); // No mostrar nada si no se encontró
+                    setAutoresFiltrados([]);
                 }
-            } else {
+            }
+            else {
                 // Búsqueda por nombre
                 setAutoresFiltrados(
                     autores.filter((autor) =>
@@ -77,7 +80,9 @@ const ListaAutores = () => {
 
     const confirmarEliminacionAutor = async () => {
         try {
-            await axios.delete(`https://autorespostgre.somee.com/api/Autor/${autorAEliminar}`, {headers: getAuthHeader()});
+            await fetchWithAuth(`https://autorespostgre.somee.com/api/Autor/${autorAEliminar}`, {
+                method: 'DELETE'
+            });
             setMensajeExito("¡Autor eliminado exitosamente!");
             setModalConfirmacionOpen(false);
             fetchAutores();

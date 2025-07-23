@@ -20,6 +20,7 @@ const Login = ({ setIsAuthenticated }) => {
       
       // Guarda todo en localStorage
       localStorage.setItem('token', response.data.token);
+      localStorage.setItem('refreshToken', response.data.refreshToken);
       localStorage.setItem('username', response.data.username);
       localStorage.setItem('email', response.data.email);
       

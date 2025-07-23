@@ -9,7 +9,7 @@ import axios from "axios";
 import { FiEdit, FiTrash2, FiSearch } from "react-icons/fi";
 import FormularioModalLibro from "./FormularioModalLibro.jsx";
 import ModalConfirmacion from "./ModalConfirmacion.jsx";
-import { getAuthHeader } from './utils/auth.jsx';
+import { fetchWithAuth } from "./utils/fetchWithAuth.jsx";
 
 const ListaLibrosTanstack = () => {
   const [libros, setLibros] = useState([]); 
@@ -73,12 +73,13 @@ const ListaLibrosTanstack = () => {
 
   const confirmarEliminacion = async () => {
     try {
-      await axios.delete(`https://libreriamysql.somee.com//api/LibroMaterial/${libroAEliminar}`, {headers: getAuthHeader()});
+      await fetchWithAuth(`https://libreriamysql.somee.com/api/LibroMaterial/${libroAEliminar}`, {
+        method: 'DELETE'
+      });
       setMensajeExito("¡Libro eliminado exitosamente!");
       setModalConfirmacionOpen(false);
       fetchLibros();
-      
-      // Ocultar mensaje después de 3 segundos
+
       setTimeout(() => {
         setMensajeExito(null);
       }, 3000);
