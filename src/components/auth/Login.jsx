@@ -13,12 +13,12 @@ const Login = ({ setIsAuthenticated }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('https://loginuser.somee.com/api/User/login', {
+      const response = await axios.post('https://loginceci.somee.com/api/User/login',  {
         email,
         password
       });
       
-      // Guarda todo en localStorage
+      // Guardar datos en localStorage
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('refreshToken', response.data.refreshToken);
       localStorage.setItem('username', response.data.username);
@@ -27,18 +27,19 @@ const Login = ({ setIsAuthenticated }) => {
       setIsAuthenticated(true);
       navigate('/');
     } catch (err) {
-      setError('Credenciales incorrectas');
+      setError('El correo o la contraseña no son correctos');
     }
   };
 
   return (
     <AuthLayout>
       <div className="auth-form">
-        <h2>Iniciar sesión</h2>
+        <h2>Accede a tu cuenta</h2>
         {error && <div className="alert alert-danger">{error}</div>}
+        
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Email:</label>
+            <label>Correo electrónico:</label>
             <input
               type="email"
               className="form-control"
@@ -47,6 +48,7 @@ const Login = ({ setIsAuthenticated }) => {
               required
             />
           </div>
+
           <div className="form-group">
             <label>Contraseña:</label>
             <input
@@ -57,11 +59,13 @@ const Login = ({ setIsAuthenticated }) => {
               required
             />
           </div>
-          <button type="submit" className="btn btn-primary">Ingresar</button>
+
+          <button type="submit" className="btn btn-primary">Iniciar sesión</button>
         </form>
+        
         <div className="auth-links">
-          <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
-          <Link to="/register">Registrarse</Link>
+          <Link to="/forgot-password">¿Has olvidado tu contraseña?</Link>
+          <Link to="/register">Crear una cuenta</Link>
         </div>
       </div>
     </AuthLayout>

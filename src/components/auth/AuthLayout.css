@@ -1,88 +1,223 @@
+/* =========================
+   ESTILOS GENERALES
+   ========================= */
 .auth-page {
   display: flex;
   min-height: 100vh;
-  /* Eliminamos el background-color general */
+  background-color: #6e4b2f ;
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  background-repeat: repeat;
+  font-family: 'Georgia', serif;
 }
 
+/* =========================
+   SECCIÓN IZQUIERDA (HERO)
+   ========================= */
 .auth-hero {
   flex: 1;
-  background: #121212; /* Cambiamos a color oscuro sólido */
-  color: white;
-  padding: 2rem;
+  background: linear-gradient(135deg, #8b5e3c 0%, #6e4b2f 100%);
+  background-image: url('https://www.transparenttextures.com/patterns/leather.png');
+  background-repeat: repeat;
+  color: #fff;
+  padding: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  z-index: 1;
 }
 
-/* Eliminamos el background-color del contenedor del formulario */
+.auth-hero .left {
+  max-width: 420px;
+}
+
+.auth-hero h2 {
+  font-size: 2.4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.auth-hero h2 span {
+  color: #f4d03f;
+}
+
+.auth-hero p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.line {
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #f4d03f;
+  margin-bottom: 1.5rem;
+  border-radius: 2px;
+}
+
+/* =========================
+   SECCIÓN DERECHA (FORM)
+   ========================= */
 .auth-form-container {
   flex: 1;
+  background-color: rgba(255, 253, 247, 0.97);
+  padding: 3rem;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 2rem;
-  /* background-color eliminado para mostrar el fondo de estrellas */
+  justify-content: center;
 }
 
-/* Añadimos transparencia al formulario */
+/* =========================
+   FORMULARIO
+   ========================= */
 .auth-form {
-  width: 100%;
-  max-width: 400px;
-  background: rgba(255, 255, 255, 0.458); /* Fondo semi-transparente */
+  background: #fff;
+  border: 1px solid #e6d9cc;
   padding: 2rem;
   border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(5px); /* Efecto de difuminado */
-}
-/* Mejoramos la legibilidad en el lado oscuro */
-.left {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 420px;
 }
 
-.social-media a {
-  color: #aaa;
-  transition: all 0.3s ease;
+.auth-form h2 {
+  font-size: 1.7rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #8b5e3c;
 }
 
-.social-media a:hover {
-  color: #4facfe;
+.auth-form .form-group {
+  margin-bottom: 1rem;
 }
 
-/* Ajustamos los formularios para mejor contraste */
-.auth-form input {
-  background: rgba(255, 255, 255, 0.95);
-}
-.btn-primary {
-  background-color: #4facfe;
-  border-color: #4facfe;
-}
-
-.btn-primary:hover {
-  background-color: #2a80d2;
-  border-color: #2a80d2;
+.auth-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #6e4b2f;
 }
 
+.auth-form .form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #c8b7a6;
+  background-color: #faf6f1;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.auth-form .form-control:focus {
+  border-color: #8b5e3c;
+  background-color: #fff;
+  outline: none;
+}
+
+/* Botón principal */
+.auth-form .btn {
+  background-color: #8b5e3c;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 0.85rem;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.auth-form .btn:hover {
+  background-color: #6e4b2f;
+}
+
+/* =========================
+   MENSAJES Y ALERTAS
+   ========================= */
 .alert {
-  background-color: rgba(255, 255, 255, 0.95);
+  padding: 0.85rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  border-left: 5px solid;
 }
-/* Responsive */
+
+.alert-success {
+  background-color: #f0f8f2;
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.alert-danger {
+  background-color: #fdecea;
+  border-color: #c62828;
+  color: #c62828;
+}
+
+.alert-warning {
+  background-color: #fff8e1;
+  border-color: #ff8f00;
+  color: #ff8f00;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  border-color: #1565c0;
+  color: #1565c0;
+}
+
+/* =========================
+   ENLACES DE ACCIÓN
+   ========================= */
+.auth-links {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.auth-links a {
+  color: #8b5e3c;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-block;
+  border: 1px solid transparent;
+}
+
+.auth-links a:hover {
+  color: #fff;
+  background-color: #8b5e3c;
+  border-color: #8b5e3c;
+}
+
+.auth-links span {
+  margin: 0 1.2rem;
+  color: #bbb;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
 @media (max-width: 768px) {
   .auth-page {
     flex-direction: column;
   }
-  
+
   .auth-hero {
-    padding: 2rem 1rem;
+    padding: 2rem;
     text-align: center;
   }
-  
-  .left {
-    max-width: 100%;
-  }
-  
-  .social-media {
-    justify-content: center;
+
+  .auth-form-container {
+    padding: 2rem;
   }
 }

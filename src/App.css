@@ -1,304 +1,878 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
-/* @font-face {
-  font-family: 'Star Jedi';
-  src: url('../public/fonts/star-jedi-outline-font/StarJediOutline-y0xm.ttf') format('truetype');
-} */
-
-.search-input {
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem 0 0 0.5rem;
-  width: 100%;
-  transition: all 0.3s ease;
+:root {
+  --color-fondo: #fefefe;
+  --color-principal: #345678;
+  --color-texto: #222831;
+  --color-texto-secundario: #555;
+  --color-boton-fondo: #345678;
+  --color-boton-texto: #fff;
+  --color-boton-hover: #2a4561;
+  --color-boton-cerrar: #a94442;
+  --color-boton-cerrar-hover: #7d3434;
 }
 
-.search-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(97, 218, 251, 0.5);
-}
-
-.search-button {
-  background: #61dafb;
-  color: white;
-  border: none;
-  padding: 0 1.25rem;
-  border-radius: 0 0.5rem 0.5rem 0;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.search-button:hover {
-  background: #4fc1e9;
-}
-
-.add-button {
-  background: #2ecc71;
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.add-button:hover {
-  background: #27ae60;
-}
-
-.table-container {
-  overflow-x: auto;
-  margin-top: 1.5rem;
-}
-
-.books-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  min-width: 900px;
-}
-
-.books-table th {
-  background: rgba(97, 218, 251, 0.2);
-  padding: 1rem;
-  text-align: left;
-  color: white;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.books-table td {
-  padding: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.books-table tr:hover td {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.no-books {
-  text-align: center;
-  padding: 2rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1.1rem;
-}
-
-/* Asegúrate que estos estilos tengan prioridad */
-.glass-container * {
-  color: white !important;
-}
-
-.glass-container table {
-  background-color: transparent !important;
-}
-
-/* Estilos para el modal */
-.glass-modal-container {
-  background: rgba(30, 41, 59, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-}
-
-/* Estilos para los inputs */
-.glass-modal-container input {
-  transition: all 0.3s ease;
-}
-
-.glass-modal-container input:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
-}
-
-/* Estilos para el botón de cerrar */
-.glass-modal-container .modal-header button {
-  transition: all 0.2s ease;
-}
-
-/* Efectos hover para botones */
-.glass-modal-container .modal-footer button {
-  transition: all 0.2s ease;
-}
-
-/* PARA ESTRELLAS */
-
-/* Estilos base */
-.App {
-  text-align: center;
-   font-family: 'Press Start 2P', cursive;
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  font-size: 10px;
-}
-
-/* 
-  */
-
-.App-header {
-  min-height: 100vh;
+/* Reset simple y contenedor raíz usa todo el espacio */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  height: 100vh;       /* 100% de la altura */
+  width: 100vw;        /* 100% de la anchura */
+  overflow-x: hidden;  /* evitar scroll horizontal si hay overflow */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 2rem;
-  color: white;
 }
 
-/* Asegura que el contenido esté sobre el fondo de estrellas */
-.App-header > * {
-  position: relative;
-  z-index: 1;
+/* Contenedor principal - usa todo el ancho disponible */
+div {
+  width: 100%;         /* quitar max-width para que use todo el ancho */
+  max-width: none;     /* eliminar limitante */
+  margin: 0;           /* quitar margen horizontal */
+  padding: 1rem 2rem;  /* padding horizontal cómodo */
+  box-sizing: border-box;
+  flex-grow: 1;        /* que crezca para ocupar espacio vertical */
 }
 
-/* Mantén tus estilos existentes para glass-container y demás */
-.glass-container {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: none;
-  border-radius: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  color: white;
-  padding: 2rem;
+/* Header */
+header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
-/* ... (mantén el resto de tus estilos existentes) ... */
-
-/* Estilos para el botón de Twitter (opcional) */
-#btn-twtr {
-  clear: both;
-  color: #fff;
-  border: 2px solid;
-  border-radius: 3px;
-  text-align: center;
-  text-decoration: none;
-  display: block;
-  font-family: sans-serif;
-  font-size: 14px;
-  width: 13em;
-  padding: 5px 10px;
+header h1 {
   font-weight: 600;
-  position: fixed;
-  top: 0;
-  right: 10%;
-  margin: 90vh 0;
-  background: rgba(0,0,0,0.2);
-  box-shadow: 0 0 0px 3px rgba(0,0,0,0.2);
-  opacity: 0.3;
-  z-index: 10;
+  font-size: 1.5rem;
+  color: var(--color-principal);
+  margin-bottom: 0.4rem;
 }
 
-#btn-twtr:hover {
-  color: #fff;
-  opacity: 1;
+header > div {
+  font-size: 1rem;
+  color: var(--color-texto-secundario);
+  margin-bottom: 1rem;
 }
 
-/* ESTILOS DE TITULOS */
+header > div span:last-child {
+  font-weight: 600;
+  color: var(--color-principal);
+}
 
-.logo {
-  font-family: 'Orbitron', sans-serif;
-  color: yellow;
-  font-size: clamp(2rem, 4vw, 5rem);
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 0 5px black, 0 0 20px #000000a0;
+/* Navegación */
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--color-principal);
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  transition: background-color 0.25s ease;
+}
+
+nav a:hover {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+}
+
+nav button {
+  background-color: var(--color-boton-cerrar);
+  border: none;
+  color: var(--color-boton-texto);
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+nav button:hover {
+  background-color: var(--color-boton-cerrar-hover);
+}
+
+nav a, nav button {
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Lista de libros */
+.lista-libros {
+  background: white;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+  width: 100%;      /* usa todo el ancho */
   margin-bottom: 2rem;
+  box-sizing: border-box;
 }
 
-/* .logo {
-  font-family: 'Star Jedi', sans-serif;
-  color: yellow;
-  font-size: clamp(2rem, 6vw, 5rem);
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 0 5px black, 0 0 20px #000000a0;
+/* Tabla libros */
+.lista-libros table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  color: var(--color-texto);
+}
+
+.lista-libros th, .lista-libros td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.lista-libros th {
+  background-color: var(--color-fondo);
+  color: var(--color-principal);
+  font-weight: 600;
+}
+
+.lista-libros tr:hover {
+  background-color: var(--color-secundario);
+  color: white;
+  cursor: pointer;
+}
+
+/* Formularios */
+.formulario-libro {
+  background: white;
+  width: 100%;
+  max-width: none;  /* quitar límite */
   margin-bottom: 2rem;
-} */
-
-.subheading {
-  color: #4c4c4c;
-  font-size: clamp(1rem, 3vw, 1.5rem);
-  text-align: center;
-  margin-bottom: 3rem;
-  text-shadow: 0 2px 0 #000000;
-  font-size: 20px;
+  padding: 1.2rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  color: var(--color-texto);
+  font-size: 1rem;
+  box-sizing: border-box;
 }
 
+.formulario-libro label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--color-principal);
+}
 
+.formulario-libro input[type="text"],
+.formulario-libro input[type="number"],
+.formulario-libro textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s ease;
+}
 
-/* AUTH */
-.auth-container {
-  max-width: 400px;
-  margin: 100px auto;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.formulario-libro input[type="text"]:focus,
+.formulario-libro input[type="number"]:focus,
+.formulario-libro textarea:focus {
+  border-color: var(--color-principal);
+  outline: none;
+}
+
+/* Botones CRUD */
+.btn {
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-crear {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  margin-right: 0.6rem;
+}
+
+.btn-crear:hover {
+  background-color: var(--color-boton-hover);
+}
+
+.btn-editar {
+  background-color: #3498db;
+  color: white;
+  margin-right: 0.6rem;
+}
+
+.btn-editar:hover {
+  background-color: #217dbb;
+}
+
+.btn-eliminar {
+  background-color: var(--color-boton-cerrar);
   color: white;
 }
 
-.auth-container h2 {
-  text-align: center;
-  margin-bottom: 20px;
+.btn-eliminar:hover {
+  background-color: var(--color-boton-cerrar-hover);
 }
 
-.auth-links {
-  margin-top: 15px;
+/* Vista autores */
+.vista-autores-container {
+  width: 100%;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+  color: var(--color-texto);
+  box-sizing: border-box;
+}
+
+.vista-autores-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-principal);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--color-secundario);
+  padding-bottom: 0.3rem;
+}
+/* Fondo semi-transparente claro */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+/* Contenedor del modal */
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: 360px;
+  max-width: 90vw;
+  z-index: 1100;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  outline: none;
+}
+
+/* Contenido del modal */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  color: #444444;
+}
+
+/* Header */
+.modal-header h5 {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #345678; /* color-principal */
+}
+
+/* Body */
+.modal-body p {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555555; /* color-texto-secundario */
+}
+
+/* Footer */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Botones */
+.modal-footer button {
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+/* Botón Cancelar - fondo claro gris */
+.btn-cancelar {
+  background-color: #eaeaea;
+  color: #666666;
+}
+
+.btn-cancelar:hover {
+  background-color: #d4d4d4;
+}
+
+/* Botón Confirmar - color principal */
+.btn-confirmar {
+  background-color: #345678;
+  color: white;
+}
+
+.btn-confirmar:hover {
+  background-color: #2a4561;
+}
+/* Contenedor general */
+section {
+  max-width: 900px;
+  margin: 1rem auto 2rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--color-texto);
+}
+
+/* Mensaje éxito */
+section > div:first-child {
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  border: 1px solid #c3e6cb;
+}
+
+/* Contenedor busqueda y agregar */
+section > div:nth-child(2) {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"] {
+  flex-grow: 1;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--color-principal);
+  outline: none;
+}
+
+/* Botón agregar */
+section > div:nth-child(2) > button {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+section > div:nth-child(2) > button:hover {
+  background-color: var(--color-boton-hover);
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  color: var(--color-texto);
+}
+
+thead {
+  background-color: #f5f9ff;
+  color: var(--color-principal);
+  font-weight: 700;
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+/* Hover fila */
+tbody tr:hover {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  cursor: pointer;
+}
+
+/* Botones opciones (editar, eliminar) */
+table tbody button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  margin-right: 0.6rem;
+  cursor: pointer;
+  color: var(--color-principal);
+  transition: color 0.3s ease;
+}
+
+table tbody button:hover {
+  color: var(--color-boton-hover);
+}
+
+/* Botón eliminar más destacado */
+table tbody button[title="Borrar"] {
+  color: var(--color-boton-cerrar);
+}
+
+table tbody button[title="Borrar"]:hover {
+  color: var(--color-boton-cerrar-hover);
+}
+
+/* Texto cuando no hay libros */
+p {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-texto-secundario);
+  margin-top: 2rem;
+}
+/* Contenedor general */
+section {
+  max-width: 900px;
+  margin: 1rem auto 2rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--color-texto);
+}
+
+/* Mensaje de éxito */
+section > div:first-child {
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  border: 1px solid #c3e6cb;
+}
+
+/* Contenedor búsqueda y botón */
+section > div:nth-child(2) {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"] {
+  flex-grow: 1;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--color-principal);
+  outline: none;
+}
+
+/* Botón Añadir Autor */
+section > div:nth-child(2) > button {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+section > div:nth-child(2) > button:hover {
+  background-color: var(--color-boton-hover);
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  color: var(--color-texto);
+}
+
+thead {
+  background-color: #f5f9ff;
+  color: var(--color-principal);
+  font-weight: 700;
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+/* Hover fila */
+tbody tr:hover {
+  background-color: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  cursor: pointer;
+}
+
+/* Botones editar y eliminar */
+table tbody button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  margin-right: 0.6rem;
+  cursor: pointer;
+  color: var(--color-principal);
+  transition: color 0.3s ease;
+}
+
+table tbody button:hover {
+  color: var(--color-boton-hover);
+}
+
+/* Botón eliminar resaltado */
+table tbody button[title="Eliminar"] {
+  color: var(--color-boton-cerrar);
+}
+
+table tbody button[title="Eliminar"]:hover {
+  color: var(--color-boton-cerrar-hover);
+}
+
+/* Texto cuando no hay autores */
+p {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-texto-secundario);
+  margin-top: 2rem;
+}
+/* Fondo modal exclusivo para formulario */
+.modal-formulario-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+
+/* Contenedor modal formulario */
+.modal-formulario-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-fondo, #fff);
+  width: 90%;
+  max-width: 450px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+  padding: 1.8rem 2rem;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--color-texto, #222);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.modal-formulario-header h5 {
+  margin: 0 0 1.2rem 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-principal, #345678);
+}
+
+/* Body y campos */
+.modal-formulario-body {
+  flex-grow: 1;
+}
+
+.modal-formulario-campo {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-formulario-campo label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-principal, #345678);
+}
+
+.modal-formulario-campo input[type="text"],
+.modal-formulario-campo input[type="date"],
+.modal-formulario-campo select {
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1.5px solid #ccc;
+  transition: border-color 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-formulario-campo input[type="text"]:focus,
+.modal-formulario-campo input[type="date"]:focus,
+.modal-formulario-campo select:focus {
+  outline: none;
+  border-color: var(--color-principal, #345678);
+}
+
+/* Mensajes error */
+.modal-formulario-error {
+  color: var(--color-boton-cerrar, #a94442);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+/* Mensaje éxito */
+.modal-formulario-exito {
+  margin-bottom: 1rem;
+  color: var(--color-principal, #345678);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Footer */
+.modal-formulario-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+/* Botones */
+.modal-formulario-btn-cerrar {
+  background-color: var(--color-boton-cerrar, #a94442);
+  color: var(--color-boton-texto, #fff);
+  padding: 0.5rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-width: 110px;
+}
+
+.modal-formulario-btn-cerrar:hover:not(:disabled) {
+  background-color: var(--color-boton-cerrar-hover, #7d3434);
+}
+
+.modal-formulario-btn-guardar {
+  background-color: var(--color-boton-fondo, #345678);
+  color: var(--color-boton-texto, #fff);
+  padding: 0.5rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-width: 110px;
+}
+
+.modal-formulario-btn-guardar:hover:not(:disabled) {
+  background-color: var(--color-boton-hover, #2a4561);
+}
+
+/* Botones deshabilitados */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+nav.navbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
-.auth-links a {
-  color: #61dafb;
+nav.navbar .nav-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+nav.navbar .nav-links a {
   text-decoration: none;
+  color: #cfd9f7;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: background-color 0.25s ease;
 }
 
-.form-group {
-  margin-bottom: 15px;
+nav.navbar .nav-links a:hover,
+nav.navbar .nav-links a:focus {
+  background-color: #4964a1;
+  outline: none;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
+nav.navbar .nav-logout button {
+  background-color: #a94442;
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
 }
 
-.form-control {
+nav.navbar .nav-logout button:hover,
+nav.navbar .nav-logout button:focus {
+  background-color: #7d3434;
+  outline: none;
+}
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* Centrar horizontalmente */
+  justify-content: center;   /* Centrar verticalmente si hay espacio */
+  padding: 20px;
+  gap: 10px;
+  text-align: center;        /* Centrar texto dentro de los elementos */
+  background-color: #f9f9f9; /* Opcional, para distinguir el header */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+  font-size: 3rem; /* Título grande */
+  margin: 0;
+  font-weight: 700;
+  color: #333;
+}
+
+.header-welcome {
+  font-size: 1.2rem; /* Más pequeño que el título */
+  color: #666;
+}
+
+.header-welcome .username {
+  font-weight: 600;
+  color: #000;
+  margin-left: 4px;
+}
+
+.navbar {
+  display: flex;
   width: 100%;
-  padding: 8px;
+  max-width: 600px;
+  justify-content: center; /* Centra los enlaces */
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0056b3;
+}
+
+.nav-logout {
+  margin-left: 20px;
+}
+
+.nav-logout button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 14px;
   border-radius: 4px;
-  border: 1px solid #ccc;
-  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
 }
 
-.user-welcome {
-  margin: 10px 0 20px;
-  font-size: 1.2rem;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 8px 15px;
-  border-radius: 20px;
-  display: inline-block;
+.nav-logout button:hover {
+  background-color: #b02a37;
 }
-
-.welcome-text {
-  opacity: 0.8;
-}
-
-.username {
-  font-weight: bold;
-  color: #4facfe;
-  text-transform: capitalize;
-}
-
-/* Asegura que el contenido no se solape con el fondo de estrellas */
-.App-header {
+.navbar {
   position: relative;
-  z-index: 2;
+  display: flex;
+  justify-content: flex-start; /* izquierda */
+  margin-top: 10px;
+  padding-left: 10px; /* separa un poco del borde */
+}
+
+.menu-toggle {
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #007bff;
+  padding: 5px 10px;
+}
+
+.menu-toggle:focus {
+  outline: 2px solid #0056b3;
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 40px; /* justo debajo del botón */
+  left: 0;   /* en la izquierda */
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  z-index: 1000;
+}
+
+.menu-dropdown a,
+.menu-dropdown button {
+  padding: 10px 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #007bff;
+  text-decoration: none;
+  width: 100%;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-dropdown a:hover,
+.menu-dropdown button:hover {
+  background-color: #f0f0f0;
+}
+
+.menu-dropdown button {
+  color: #dc3545;
+  font-weight: 700;
+  border-bottom: none;
 }

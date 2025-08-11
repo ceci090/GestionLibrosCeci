@@ -4,7 +4,7 @@ import { getAuthHeader } from './auth';
 const refreshAccessToken = async () => {
   const refreshToken = localStorage.getItem('refreshToken');
 
-  const response = await fetch('https://loginuser.somee.com/api/User/refresh', {
+  const response = await fetch('https://loginceci.somee.com/api/User/refresh', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

@@ -25,7 +25,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('https://loginuser.somee.com/api/User/register', {
+      const response = await axios.post('https://loginceci.somee.com/api/User/register', {
         Username: formData.username,
         Email: formData.email,
         Password: formData.password,
@@ -37,16 +37,16 @@ const Register = () => {
         setTimeout(() => navigate('/login'), 2000);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Error al registrar el usuario');
+      setError(err.response?.data?.message || 'No se pudo completar el registro');
     }
   };
 
   return (
     <AuthLayout>
       <div className="auth-form">
-        <h2>Registro de Usuario</h2>
+        <h2>Crea tu cuenta</h2>
         {error && <div className="alert alert-danger">{error}</div>}
-        {success && <div className="alert alert-success">¡Registro exitoso! Redirigiendo...</div>}
+        {success && <div className="alert alert-success">¡Te registraste con éxito! Redirigiendo...</div>}
         
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -62,7 +62,7 @@ const Register = () => {
           </div>
           
           <div className="form-group">
-            <label>Email:</label>
+            <label>Correo electrónico:</label>
             <input
               type="email"
               name="email"
@@ -86,7 +86,7 @@ const Register = () => {
           </div>
           
           <div className="form-group">
-            <label>Cual es tu canción favorita?</label>
+            <label>Pregunta de seguridad: ¿Cuál es tu fruta favorita?</label>
             <input
               type="text"
               name="descripcion"
@@ -94,11 +94,11 @@ const Register = () => {
               value={formData.descripcion}
               onChange={handleChange}
               required
-              placeholder="Usado para recuperar contraseña"
+              placeholder="La respuesta servirá para recuperar tu contraseña"
             />
           </div>
           
-          <button type="submit" className="btn btn-primary">Registrarse</button>
+          <button type="submit" className="btn btn-primary">Registrarme</button>
         </form>
         
         <div className="auth-links">

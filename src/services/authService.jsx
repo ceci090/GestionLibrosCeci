@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'https://loginuser.somee.com/api/User';
+const API_URL = 'https://loginceci.somee.com/api/User';
 
 export const login = async (email, password) => {
   const response = await axios.post(`${API_URL}/login`, { email, password });

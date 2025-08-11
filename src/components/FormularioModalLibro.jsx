@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { fetchWithAuth } from "./utils/fetchWithAuth.jsx";
+import '../App.css'; // o la ruta correcta hacia tu CSS
 
 const FormularioModalLibro = ({
   visible,
@@ -14,17 +15,15 @@ const FormularioModalLibro = ({
   const [mensajeExito, setMensajeExito] = useState(null);
   const [listaAutores, setListaAutores] = useState([]);
 
-  // Obtener autores
   useEffect(() => {
     const obtenerAutores = async () => {
       try {
-        const response = await fetchWithAuth("https://autorespostgre.somee.com/api/Autor");
-        if (!response.ok) throw new Error("Fallo al obtener autores");
-
+        const response = await fetchWithAuth("https://autorcecisitio.somee.com/api/Autor");
+        if (!response.ok) throw new Error("No se pudieron cargar los autores");
         const data = await response.json();
         setListaAutores(data);
       } catch (error) {
-        console.error("Error al cargar los autores:", error);
+        console.error("Error al cargar autores:", error);
       }
     };
     obtenerAutores();
@@ -46,9 +45,9 @@ const FormularioModalLibro = ({
 
   const validar = () => {
     const nuevosErrores = {};
-    if (!titulo.trim()) nuevosErrores.titulo = "El título es obligatorio";
-    if (!fechaPublicacion) nuevosErrores.fechaPublicacion = "La fecha es obligatoria";
-    if (!autorLibro.trim()) nuevosErrores.autorLibro = "El autor es obligatorio";
+    if (!titulo.trim()) nuevosErrores.titulo = "El título es requerido";
+    if (!fechaPublicacion) nuevosErrores.fechaPublicacion = "Por favor selecciona una fecha";
+    if (!autorLibro.trim()) nuevosErrores.autorLibro = "Debes elegir un autor";
     setErrores(nuevosErrores);
     return Object.keys(nuevosErrores).length === 0;
   };
@@ -63,23 +62,23 @@ const FormularioModalLibro = ({
 
       if (libroEditando) {
         response = await fetchWithAuth(
-          `https://libreriamysql.somee.com/api/LibroMaterial/${libroEditando.libreriaMaterialId}`,
+          `https://librocecisitio.somee.com/api/LibroMaterial/${libroEditando.libreriaMaterialId}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(nuevoLibro),
           }
         );
-        if (!response.ok) throw new Error("Error actualizando libro");
-        setMensajeExito("¡Libro actualizado exitosamente!");
+        if (!response.ok) throw new Error("No se pudo actualizar el libro");
+        setMensajeExito("¡Libro modificado con éxito!");
       } else {
-        response = await fetchWithAuth("https://libreriamysql.somee.com/api/LibroMaterial", {
+        response = await fetchWithAuth("https://librocecisitio.somee.com/api/LibroMaterial", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(nuevoLibro),
         });
-        if (!response.ok) throw new Error("Error agregando libro");
-        setMensajeExito("¡Libro agregado exitosamente!");
+        if (!response.ok) throw new Error("No se pudo agregar el libro");
+        setMensajeExito("¡Libro añadido correctamente!");
       }
 
       reloadData();
@@ -87,7 +86,7 @@ const FormularioModalLibro = ({
         onClose();
       }, 2000);
     } catch (error) {
-      console.error("Error al guardar el libro:", error);
+      console.error("Hubo un error al guardar el libro:", error);
     }
   };
 
@@ -95,88 +94,80 @@ const FormularioModalLibro = ({
 
   return (
     <>
-      <div className="modal-backdrop fade show fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+      <div className="modal-formulario-backdrop" onClick={onClose}></div>
 
-      <div className="modal fade show d-block z-50" tabIndex="-1" role="dialog">
-        <div className="modal-dialog modal-dialog-centered" role="document">
-          <div className="modal-content bg-dark text-white border-0 rounded-4 shadow-lg">
-            <div className="modal-header border-bottom border-secondary">
-              <h5 className="modal-title logo text-white mt-3 fs-1">
-                {libroEditando ? "Actualizar Libro" : "Agregar Libro"}
-              </h5>
-            </div>
+      <div
+        tabIndex="-1"
+        role="dialog"
+        aria-modal="true"
+        className="modal-formulario-container"
+        onClick={(e) => e.stopPropagation()} // evita cerrar al hacer click dentro del modal
+      >
+        <div className="modal-formulario-header">
+          <h5>{libroEditando ? "Editar Libro" : "Nuevo Libro"}</h5>
+        </div>
 
-            <div className="modal-body">
-              {mensajeExito && (
-                <div className="alert alert-success alert-dismissible fade show">
-                  {mensajeExito}
-                </div>
-              )}
+        <div className="modal-formulario-body">
+          {mensajeExito && <div className="modal-formulario-exito">{mensajeExito}</div>}
 
-              {/* Campos de formulario */}
-              <div className="mb-4">
-                <label className="mb-2 fw-semibold">Título:</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={titulo}
-                  onChange={(e) => setTitulo(e.target.value)}
-                />
-                {errores.titulo && <p className="text-danger small mt-1">{errores.titulo}</p>}
-              </div>
-
-              <div className="mb-4">
-                <label className="mb-2 fw-semibold">Fecha de Publicación:</label>
-                <input
-                  type="date"
-                  className="form-control"
-                  value={fechaPublicacion}
-                  onChange={(e) => setFechaPublicacion(e.target.value)}
-                />
-                {errores.fechaPublicacion && (
-                  <p className="text-danger small mt-1">{errores.fechaPublicacion}</p>
-                )}
-              </div>
-
-              <div className="mb-4">
-                <label className="mb-2 fw-semibold">Autor:</label>
-                <select
-                  className={`form-select ${errores.autorLibro ? "is-invalid" : ""}`}
-                  value={autorLibro}
-                  onChange={(e) => setAutorLibro(e.target.value)}
-                >
-                  <option value="">-- Selecciona un autor --</option>
-                  {listaAutores.map((autor) => (
-                    <option key={autor.autorLibroGuid} value={autor.autorLibroGuid}>
-                      {autor.nombre} {autor.apellido}
-                    </option>
-                  ))}
-                </select>
-                {errores.autorLibro && (
-                  <p className="text-danger small mt-1">{errores.autorLibro}</p>
-                )}
-              </div>
-            </div>
-
-            <div className="modal-footer border-top border-secondary">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={onClose}
-                disabled={mensajeExito}
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={handleGuardar}
-                disabled={mensajeExito}
-              >
-                {libroEditando ? "Actualizar" : "Guardar"}
-              </button>
-            </div>
+          <div className="modal-formulario-campo">
+            <label>Título:</label>
+            <input
+              type="text"
+              value={titulo}
+              onChange={(e) => setTitulo(e.target.value)}
+            />
+            {errores.titulo && <p className="modal-formulario-error">{errores.titulo}</p>}
           </div>
+
+          <div className="modal-formulario-campo">
+            <label>Fecha de publicación:</label>
+            <input
+              type="date"
+              value={fechaPublicacion}
+              onChange={(e) => setFechaPublicacion(e.target.value)}
+            />
+            {errores.fechaPublicacion && (
+              <p className="modal-formulario-error">{errores.fechaPublicacion}</p>
+            )}
+          </div>
+
+          <div className="modal-formulario-campo">
+            <label>Autor:</label>
+            <select
+              value={autorLibro}
+              onChange={(e) => setAutorLibro(e.target.value)}
+            >
+              <option value="">-- Elige un autor --</option>
+              {listaAutores.map((autor) => (
+                <option key={autor.autorLibroGuid} value={autor.autorLibroGuid}>
+                  {autor.nombre} {autor.apellido}
+                </option>
+              ))}
+            </select>
+            {errores.autorLibro && (
+              <p className="modal-formulario-error">{errores.autorLibro}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="modal-formulario-footer">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={!!mensajeExito}
+            className="modal-formulario-btn-cerrar"
+          >
+            Cerrar
+          </button>
+          <button
+            type="button"
+            onClick={handleGuardar}
+            disabled={!!mensajeExito}
+            className="modal-formulario-btn-guardar"
+          >
+            {libroEditando ? "Guardar Cambios" : "Guardar Libro"}
+          </button>
         </div>
       </div>
     </>

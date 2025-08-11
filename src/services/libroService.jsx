@@ -1,7 +1,8 @@
 // services/librosService.js
 import { fetchWithAuth } from '../components/utils/fetchWithAuth';
 
-const API_URL = "https://libreriamysql.somee.com/api/LibroMaterial";
+
+const API_URL = "https://librocecisitio.somee.com/api/LibroMaterial";
 
 export const obtenerLibros = async () => {
   const response = await fetchWithAuth(API_URL);

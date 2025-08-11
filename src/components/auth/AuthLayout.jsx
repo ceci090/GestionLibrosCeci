@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import './AuthLayout.css';
 
 const AuthLayout = ({ children }) => {
@@ -10,9 +9,8 @@ const AuthLayout = ({ children }) => {
           <div className="row full-screen align-items-center">
             <div className="left">
               <span className="line"></span>
-              <h2>Buenas, Señor Mr. X, <br /><span>Bienvenido</span></h2>
-              <p>a Gestion de autores y libros</p>
-
+              <h2>📚 Bienvenido a tu sistema de gestión de libros</h2>
+              <p>Administra tu biblioteca de forma sencilla y eficiente.</p>
             </div>
           </div>
         </div>

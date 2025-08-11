@@ -26,12 +26,12 @@ const ForgotPasswordStep2 = () => {
     e.preventDefault();
     
     if (formData.nuevaPassword !== formData.confirmPassword) {
-      setError('Las contraseñas no coinciden');
+      setError('Las contraseñas ingresadas no coinciden');
       return;
     }
 
     try {
-      const response = await axios.put('https://loginuser.somee.com/api/User/update-password', {
+      const response = await axios.put('https://loginceci.somee.com/api/User/update-password', {
         Email: email,
         Descripcion: descripcion,
         NuevaPassword: formData.nuevaPassword
@@ -42,7 +42,7 @@ const ForgotPasswordStep2 = () => {
         setError('');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Error al actualizar la contraseña');
+      setError(err.response?.data?.message || 'No se pudo cambiar la contraseña');
       setSuccess(false);
     }
   };
@@ -55,16 +55,16 @@ const ForgotPasswordStep2 = () => {
   return (
     <AuthLayout>
       <div className="auth-form">
-        <h2>Crear Nueva Contraseña</h2>
+        <h2>Restablecer contraseña</h2>
         {error && <div className="alert alert-danger">{error}</div>}
         {success ? (
           <div className="alert alert-success">
-            Contraseña actualizada correctamente. <Link to="/login">Inicia sesión</Link>
+            Tu contraseña se actualizó con éxito. <Link to="/login">Inicia sesión aquí</Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Nueva contraseña:</label>
+              <label>Escribe tu nueva contraseña:</label>
               <input
                 type="password"
                 name="nuevaPassword"
@@ -77,7 +77,7 @@ const ForgotPasswordStep2 = () => {
             </div>
             
             <div className="form-group">
-              <label>Confirmar nueva contraseña:</label>
+              <label>Confirma tu nueva contraseña:</label>
               <input
                 type="password"
                 name="confirmPassword"
@@ -89,12 +89,12 @@ const ForgotPasswordStep2 = () => {
               />
             </div>
             
-            <button type="submit" className="btn btn-primary">Actualizar Contraseña</button>
+            <button type="submit" className="btn btn-primary">Guardar nueva contraseña</button>
           </form>
         )}
         
         <div className="auth-links">
-          <Link to="/login">Volver al login</Link>
+          <Link to="/login">Regresar al inicio de sesión</Link>
         </div>
       </div>
     </AuthLayout>
